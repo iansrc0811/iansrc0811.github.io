@@ -18,7 +18,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.157.0'  # pinned: 0.172.x breaks meme theme (style.html nil error)
           extended: true
 
       - name: Clean public
