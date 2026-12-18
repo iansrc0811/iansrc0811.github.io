@@ -39,3 +39,16 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* 程式碼行號：用 CSS counter 畫，不會被複製；折行時下一段對齊程式碼而不是行號 */
+.post-content pre code { counter-reset: ln; }
+.post-content pre code .line { display: flex; counter-increment: ln; }
+.post-content pre code .line::before {
+  content: counter(ln);
+  flex: none; width: 2.2em; margin-right: 1em;
+  text-align: right; color: #6e7681;
+  user-select: none; -webkit-user-select: none;
+}
+.post-content pre code .line .cl { flex: 1; min-width: 0; }
+/* 只有一行的程式碼不顯示行號 */
+.post-content pre code:has(> .line:only-child) .line::before { display: none; }
