@@ -32,3 +32,10 @@
   .toc-container .toc a { color: var(--secondary); box-shadow: none; }
   .toc-container .toc a.active { color: var(--primary); font-weight: 600; }
 }
+
+/* 程式碼區塊：長行自動折行顯示（複製時內容不變） */
+.post-content pre code,
+.post-content .highlight pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
