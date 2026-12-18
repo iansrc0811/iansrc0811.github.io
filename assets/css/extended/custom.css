@@ -1,0 +1,10 @@
+.promo-box { margin: 2.5rem 0 1rem; }
+.promo-box a {
+  display: flex; flex-direction: column; gap: .25rem;
+  padding: 1rem 1.25rem; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--entry);
+  box-shadow: none; text-decoration: none;
+}
+.promo-box a:hover { border-color: var(--secondary); }
+.promo-box span { color: var(--secondary); font-size: .95rem; }
+.promo-box em { font-style: normal; font-size: .85rem; color: var(--secondary); }

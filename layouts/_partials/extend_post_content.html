@@ -1,0 +1,9 @@
+{{- with site.Params.promo }}{{ if and .enable (eq $.Section "posts") }}
+<aside class="promo-box">
+  <a href="{{ .url }}" target="_blank" rel="noopener">
+    <strong>{{ .title }}</strong>
+    <span>{{ .text }}</span>
+    <em>→ {{ strings.TrimPrefix "https://" .url }}</em>
+  </a>
+</aside>
+{{- end }}{{ end }}
