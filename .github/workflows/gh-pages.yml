@@ -3,17 +3,26 @@ name: github pages
 on:
   push:
     branches:
-      - development  # Set a branch to deploy
-  pull_request:
+      - development  # 推到 development 就建置並發佈
+  pull_request:      # PR 只建置檢查，不發佈
+  workflow_dispatch: # 可以在 GitHub 上手動觸發
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false  # 不中斷正在進行的部署
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          submodules: true  # Fetch Hugo themes (true OR recursive)
-      #     fetch-depth: 1    # Fetch all history for .GitInfo and .Lastmod
+          submodules: true  # 主題是 submodule，要一起抓
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
@@ -21,18 +30,23 @@ jobs:
           hugo-version: '0.172.3'  # pinned; PaperMod needs >= 0.158
           extended: true
 
-      - name: Clean public
-        run: rm -rf public/*
-
       - name: Build
-        run: hugo --minify
+        run: hugo --minify --gc
 
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
-          publish_branch: master
-          cname: 'www.ian-yeh.com'
-          force_orphan: true
-# https://dwye.dev/post/hugo-github-action/
+          path: ./public
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
