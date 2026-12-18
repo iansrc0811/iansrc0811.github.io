@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Docker on Ian's 筆記</title><link>https://www.ian-yeh.com/categories/docker/</link><description>Recent content in Docker on Ian's 筆記</description><generator>Hugo</generator><language>zh-TW</language><copyright>CC BY-NC-SA 4.0</copyright><lastBuildDate>Mon, 12 Jun 2023 16:43:45 +0800</lastBuildDate><atom:link href="https://www.ian-yeh.com/categories/docker/index.xml" rel="self" type="application/rss+xml"/><item><title>在 Docker 安裝 imagemagick</title><link>https://www.ian-yeh.com/posts/docker-imagemagick/</link><pubDate>Mon, 12 Jun 2023 16:43:45 +0800</pubDate><guid>https://www.ian-yeh.com/posts/docker-imagemagick/</guid><description>&lt;p&gt;在 Docker 安裝 imagemagick&lt;/p&gt;
+&lt;p&gt;種種因素，找不到適合的 imagemagick, 最後用下載 binary 的方式安裝&lt;/p&gt;
+&lt;p&gt;參考&lt;a href="https://imagemagick.org/script/install-source.php"&gt;官網&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;下載 tar 的壓縮檔，解壓縮後，執行 configure, make, make install&lt;br&gt;
+最後再刪掉下載的檔案就完成了&lt;/p&gt;</description></item></channel></rss>
