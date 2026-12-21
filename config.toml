@@ -38,7 +38,8 @@ endLevel = 4
 
 [params]
 env = "production"
-description = "Ian 的技術筆記：Rails、Mac、Home Assistant 與各種踩坑紀錄"
+description = "Ian 的工程師實作筆記：Mac、Home Assistant、自架服務、開發環境踩坑，以及用 AI agent 解決實務問題的流程與 prompt。"
+images = ["/og-default.png"]  # 預設 og:image / twitter:image（文章沒有指定圖時使用）
 author = "Ian Yeh"
 defaultTheme = "auto"
 ShowReadingTime = true
@@ -54,14 +55,21 @@ DateFormat = "2006-01-02"
 
   [params.homeInfoParams]
   Title = "Hi，我是 Ian 👋"
-  Content = "寫 Ruby on Rails 和前端多年，這裡記錄平常遇到的問題和覺得有趣的東西。"
+  Content = "後端工程師，寫了十多年 Ruby on Rails 和前端。這裡記錄 Mac、Home Assistant、自架服務和開發環境的踩坑，也整理用 AI agent 解決實務問題的流程與 prompt。AI 工具評測與教學在 [Shipped AI](https://shippedai.dev/)。"
 
   [[params.socialIcons]]
   name = "github"
   url = "https://github.com/iansrc0811"
   [[params.socialIcons]]
   name = "x"
-  url = "https://x.com/ian_yei"
+  url = "https://x.com/shipped_ai"
+  [[params.socialIcons]]
+  name = "youtube"
+  url = "https://www.youtube.com/@ianyehai"
+  [[params.socialIcons]]
+  name = "Shipped AI"
+  icon = "shippedai"  # layouts/_partials/icons/shippedai.html
+  url = "https://shippedai.dev/"
   [[params.socialIcons]]
   name = "rss"
   url = "/index.xml"
@@ -90,7 +98,8 @@ DateFormat = "2006-01-02"
   [params.promo]
   enable = true
   title = "Shipped AI"
-  url = "https://shippedai.dev"
+  url = "https://shippedai.dev/"
+  logo = "brand/shippedai-logo.png"
   text = "每天拆解剛上線的 AI 工具：多強、多少錢、怎麼開始用。"
 
 [[menu.main]]

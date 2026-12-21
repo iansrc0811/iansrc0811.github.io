@@ -1,10 +1,12 @@
 ---
-title: "雙子星路由器設定 Port  Fowarding"
+title: "雙子星路由器設定 Port Forwarding"
+aliases:
+  - "/posts/雙子星路由器設定-port-fowarding/"
 date: 2023-06-12T18:21:32+08:00
 draft: false
 toc: false
 tags:
-  - Port Fowarding
+  - Port Forwarding
 categories:
   - Others
 ---
@@ -17,7 +19,7 @@ categories:
 
 進入登入頁面: 192.168.0.1
 
-![Untitled](/雙子星路由器設定/Untitled.png)
+![雙子星後台登入頁](/雙子星路由器設定/Untitled.webp)
 
 選擇防火牆 → Forwarding
 
@@ -29,15 +31,15 @@ categories:
 
 關於基地台模式和路由器模式 [https://www.tp-link.com/tw/support/faq/442/](https://www.tp-link.com/tw/support/faq/442/)
 
-![Untitled](/雙子星路由器設定/Untitled%201.png)
+![TP-Link 基地台模式與路由器模式](/雙子星路由器設定/Untitled-1.webp)
 
 這樣的好處是所有的路由器都是有線，同時還有 Mesh 功能。缺點就是一開始比較麻煩需要請人接線。
 
 首先取得 NAS 目前的內網 IP, 在 Forwarding 設定上會使用到
 
-![截圖 2021-10-29 下午9.38.46.png](/雙子星路由器設定/%E6%88%AA%E5%9C%96_2021-10-29_%E4%B8%8B%E5%8D%889.38.46.png)
+![查詢 NAS 內網 IP](/雙子星路由器設定/截圖_2021-10-29_下午9.38.46.webp)
 
-![截圖 2021-10-29 下午9.42.33.png](/雙子星路由器設定/%E6%88%AA%E5%9C%96_2021-10-29_%E4%B8%8B%E5%8D%889.42.33.png)
+![NAS 網路設定](/雙子星路由器設定/截圖_2021-10-29_下午9.42.33.webp)
 
 以我的例子來說，是192.168.0.16
 
@@ -45,14 +47,14 @@ categories:
 
 左邊選單選擇「防火牆」，選則 Forwarding 分頁，並按下新增
 
-![Untitled](/雙子星路由器設定/Untitled%202.png)
+![Port Forwarding 新增規則](/雙子星路由器設定/Untitled-2.webp)
 
 所以有幾個需要填入的資訊
 名稱、通訊協定、Public Port、Private Port、IP
 
 根據[官網提供的埠號](https://kb.synology.com/zh-tw/SRM/tutorial/What_network_ports_are_used_by_SRM_services)，我需要檔案傳輸功能中的 AFP 類型，埠號是 548
 
-![Untitled](/雙子星路由器設定/Untitled%203.png)
+![Synology 服務埠號](/雙子星路由器設定/Untitled-3.webp)
 
 設定頁面中的「常用應用」並沒有我想要的 548 埠，TCP 的選項，所以就留著不選。
 
@@ -72,7 +74,7 @@ IP，就是我們的 NAS 的內部 IP，剛剛已取得，填入 192.168.0.16
 
 到這裡就設定完了，完成的設定會是這樣:
 
-![Untitled](/雙子星路由器設定/Untitled%204.png)
+![完成的 Port Forwarding 設定](/雙子星路由器設定/Untitled-4.webp)
 
 ## 參考
 

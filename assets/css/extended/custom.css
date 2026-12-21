@@ -7,6 +7,8 @@
 }
 .promo-box a:hover { border-color: var(--secondary); }
 .promo-box span { color: var(--secondary); font-size: .95rem; }
+.promo-box .promo-logo { display: block; align-self: flex-start; height: 30px; width: auto; border-radius: 6px; margin: 0 0 .35rem; }
+.social-icons a .social-logo { display: block; height: 26px; width: auto; border-radius: 5px; }
 .promo-box em { font-style: normal; font-size: .85rem; color: var(--secondary); }
 
 /* 寬螢幕：目錄固定在文章左側，捲動時跟著走 */
